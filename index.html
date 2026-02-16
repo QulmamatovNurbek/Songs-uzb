@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'zbek Musiqa — Qo'shiqlar va Ijrochilar</title>
+    <meta name="description" content="O'zbek va xalqaro musiqalarni qidiring va eshiting. Bepul musiqa platformasi.">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <canvas id="particles-canvas"></canvas>
+    <div class="bg-blob b1"></div>
+    <div class="bg-blob b2"></div>
+    <div class="bg-blob b3"></div>
+
+    <div class="app-wrapper">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="float-notes">
+                <span>🎵</span><span>🎶</span><span>♪</span><span>♫</span>
+                <span>🎵</span><span>🎶</span><span>♪</span>
+            </div>
+            <div class="hero-icon">🎵</div>
+            <h1>O'zbek Musiqa</h1>
+            <p>Sevimli qo'shiqlar va ijrochilar — qidiring, toping va eshiting</p>
+        </section>
+
+        <!-- SEARCH -->
+        <section class="search-section">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Masalan: Ummon, Shohruhxon, Shahzoda, Ozoda..."
+                    autocomplete="off">
+                <button class="search-btn" id="search-btn">🔍 <span class="btn-text">Qidirish</span></button>
+            </div>
+        </section>
+
+        <!-- QUICK TAGS -->
+        <div class="quick-tags" id="welcome-section">
+            <button class="tag-btn" data-query="Ummon uzbek">🎤 Ummon</button>
+            <button class="tag-btn" data-query="Ozoda Nursaidova">🎤 Ozoda</button>
+            <button class="tag-btn" data-query="Shohruhxon">🎤 Shohruhxon</button>
+            <button class="tag-btn" data-query="Shahzoda uzbek">🎤 Shahzoda</button>
+            <button class="tag-btn" data-query="Ziyoda uzbek">🎤 Ziyoda</button>
+            <button class="tag-btn" data-query="Yulduz Usmonova">🎤 Yulduz</button>
+            <button class="tag-btn" data-query="Benom uzbek">🎤 Benom</button>
+            <button class="tag-btn" data-query="Rayhon uzbek music">🎤 Rayhon</button>
+            <button class="tag-btn" data-query="Lola Yuldasheva">🎤 Lola</button>
+            <button class="tag-btn" data-query="Sardor Mamadaliyev">🎤 Sardor</button>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-row" id="stats-row">
+            <div class="stat">
+                <div class="val">🎵</div>
+                <div class="lbl">Million+ qo'shiqlar</div>
+            </div>
+            <div class="stat">
+                <div class="val">🎤</div>
+                <div class="lbl">Ming+ ijrochilar</div>
+            </div>
+            <div class="stat">
+                <div class="val">🌍</div>
+                <div class="lbl">Butun dunyo</div>
+            </div>
+            <div class="stat">
+                <div class="val">🆓</div>
+                <div class="lbl">Bepul tinglash</div>
+            </div>
+        </div>
+
+        <div class="wave-divider"></div>
+
+        <!-- LOADING -->
+        <div class="loading-container" id="loading">
+            <div class="music-loader">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+            <p>🎵 Musiqa qidirilmoqda...</p>
+        </div>
+
+        <!-- SKELETON -->
+        <div class="skeleton-grid" id="skeleton-grid">
+            <div class="skel-card">
+                <div class="skel-thumb"></div>
+                <div class="skel-body">
+                    <div class="skel-line"></div>
+                    <div class="skel-line w60"></div>
+                    <div class="skel-line w40"></div>
+                </div>
+            </div>
+            <div class="skel-card">
+                <div class="skel-thumb"></div>
+                <div class="skel-body">
+                    <div class="skel-line"></div>
+                    <div class="skel-line w60"></div>
+                    <div class="skel-line w40"></div>
+                </div>
+            </div>
+            <div class="skel-card">
+                <div class="skel-thumb"></div>
+                <div class="skel-body">
+                    <div class="skel-line"></div>
+                    <div class="skel-line w60"></div>
+                    <div class="skel-line w40"></div>
+                </div>
+            </div>
+            <div class="skel-card">
+                <div class="skel-thumb"></div>
+                <div class="skel-body">
+                    <div class="skel-line"></div>
+                    <div class="skel-line w60"></div>
+                    <div class="skel-line w40"></div>
+                </div>
+            </div>
+            <div class="skel-card">
+                <div class="skel-thumb"></div>
+                <div class="skel-body">
+                    <div class="skel-line"></div>
+                    <div class="skel-line w60"></div>
+                    <div class="skel-line w40"></div>
+                </div>
+            </div>
+            <div class="skel-card">
+                <div class="skel-thumb"></div>
+                <div class="skel-body">
+                    <div class="skel-line"></div>
+                    <div class="skel-line w60"></div>
+                    <div class="skel-line w40"></div>
+                </div>
+            </div>
+            <div class="skel-card">
+                <div class="skel-thumb"></div>
+                <div class="skel-body">
+                    <div class="skel-line"></div>
+                    <div class="skel-line w60"></div>
+                    <div class="skel-line w40"></div>
+                </div>
+            </div>
+            <div class="skel-card">
+                <div class="skel-thumb"></div>
+                <div class="skel-body">
+                    <div class="skel-line"></div>
+                    <div class="skel-line w60"></div>
+                    <div class="skel-line w40"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="results-header" id="results-header" style="display:none;">
+            <h2>🎶 Natijalar</h2>
+            <div class="count" id="results-count"></div>
+        </div>
+        <div class="results-grid" id="results-grid"></div>
+
+        <!-- NO RESULTS -->
+        <div class="no-results" id="no-results">
+            <div class="icon">🔍</div>
+            <h3>Natija topilmadi</h3>
+            <p>Boshqa so'z yoki ijrochi nomi bilan qidirib ko'ring</p>
+        </div>
+
+        <!-- ERROR -->
+        <div class="error-msg" id="error-msg">⚠️ <span id="error-text"></span></div>
+
+        <!-- ══════ PLAYER MODAL ══════ -->
+        <div class="player-overlay" id="player-overlay">
+            <div class="player-modal">
+                <button class="player-close" id="player-close">✕</button>
+                <div class="player-art-wrap">
+                    <img id="player-art" src="" alt="Album art">
+                </div>
+                <div class="player-info">
+                    <div class="eq-bars" style="justify-content:center;margin-bottom:12px">
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                    </div>
+                    <h2 id="player-title"></h2>
+                    <div class="p-artist" id="player-artist"></div>
+                </div>
+                <audio id="player-audio" controls style="width:100%;margin:16px 0;border-radius:30px;"></audio>
+                <p style="text-align:center;color:#94a3b8;font-size:0.85rem;margin-bottom:12px;">⬆️ 30 soniyalik namuna
+                </p>
+                <button class="yt-full-btn" id="player-yt-btn">▶ YouTube'da to'liq eshitish</button>
+            </div>
+        </div>
+
+        <!-- ══════ YOUTUBE FULL PLAYER ══════ -->
+        <div class="player-overlay" id="yt-overlay">
+            <div class="player-modal yt-modal">
+                <button class="player-close" id="yt-close">✕</button>
+                <div class="player-info" style="margin-bottom:16px">
+                    <h2>🎬 To'liq eshitish</h2>
+                </div>
+                <div id="yt-loading" style="text-align:center;padding:40px 0;">
+                    <div class="music-loader">
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                    </div>
+                    <p>🎵 YouTube dan qidirilmoqda...</p>
+                </div>
+                <div class="iframe-wrap">
+                    <iframe id="yt-iframe" src="" allow="autoplay; encrypted-media; picture-in-picture"
+                        allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="brand">O'zbek Musiqa 🎵</div>
+            <p>Sevimli musiqalaringiz bir joyda</p>
+            <p style="margin-top:6px;font-size:0.78rem">© 2026 Barcha huquqlar himoyalangan</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
